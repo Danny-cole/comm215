@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hillcrest Secondary School</title>
+  <meta name="description" content="Hillcrest Secondary School: admissions, subjects, news and contact details.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hillcrest.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#top"><span class="brand-mark"><img src="hillcrest-logo.png" alt="Hillcrest School crest"></span><span>Hillcrest Secondary</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" class="main-nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#portal">Parent portal</a>
+      <a href="#teachers">Teachers</a>
+      <a href="#school-life">School life</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#events">Events</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-inner">
+        <img class="hero-school-image" src="school-entrance.jpg" alt="Main entrance of Hillcrest Secondary School">
+        <h1>Good teaching, good habits, good futures.</h1>
+        <p class="lead">Hillcrest is a day and boarding school for Form 1 to Form 4, where every student is known by name.</p>
+        <a class="btn attention-btn" href="#contact">Ask about admissions <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="teachers" class="section teacher-section">
+      <div class="section-heading">
+        <p class="eyebrow">Staff workspace</p>
+        <h2>Teachers’ portal</h2>
+        <p>A simple space for staff to stay on top of meetings, announcements, lesson duties and important school dates.</p>
+      </div>
+
+      <div class="teacher-portal">
+        <aside class="teacher-welcome">
+          <span class="teacher-avatar">HC</span>
+          <p class="portal-kicker">Staff dashboard</p>
+          <h3>Good morning, teacher.</h3>
+          <p class="muted">Your next staff meeting is tomorrow at 3:30 pm in the conference room.</p>
+          <button class="btn" id="teacherSignInBtn" type="button">Sign in to staff portal</button>
+          <p class="status" id="teacherStatus" role="status"></p>
+        </aside>
+
+        <div class="teacher-dashboard">
+          <div class="teacher-dashboard-head"><div><p class="portal-kicker">This week</p><h3>Staff essentials</h3></div><span class="account-state"><span class="status-dot"></span> 4 updates</span></div>
+          <div class="teacher-grid">
+            <article class="teacher-card meeting-card"><div class="card-heading"><h4>Upcoming meetings</h4><span class="card-icon">◷</span></div><div class="meeting-row"><time>Tue<br><strong>3:30</strong></time><div><strong>Whole-school staff meeting</strong><p>Conference room &middot; All teaching staff</p></div></div><div class="meeting-row"><time>Thu<br><strong>4:00</strong></time><div><strong>Department planning</strong><p>Science block &middot; Heads of department</p></div></div><button class="text-button" id="allMeetingsBtn" type="button">View meeting calendar →</button></article>
+            <article class="teacher-card"><div class="card-heading"><h4>Notices &amp; reminders</h4><span class="card-icon">!</span></div><ul class="notice-list"><li><span class="notice-dot urgent"></span><div><strong>Submit Form 3 marks</strong><p>Due Friday, 5:00 pm</p></div></li><li><span class="notice-dot"></span><div><strong>Parents’ day briefing</strong><p>Briefing notes are ready to view</p></div></li><li><span class="notice-dot"></span><div><strong>Duty roster updated</strong><p>Check your Monday morning assignment</p></div></li></ul></article>
+          </div>
+          <div class="teacher-quick-links"><strong>Quick access</strong><button type="button" class="text-button">Lesson resources</button><button type="button" class="text-button">Leave request</button><button type="button" class="text-button">Staff directory</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portal" class="section portal-section">
+      <div class="section-heading">
+        <p class="eyebrow">Family access</p>
+        <h2>Parent &amp; student portal</h2>
+        <p>Keep school information in one secure place. Parents and students can check fees, download statements, follow trips and contact the office.</p>
+      </div>
+
+      <div class="portal-layout">
+        <aside class="portal-login" aria-labelledby="portalLoginTitle">
+          <p class="portal-kicker">Secure sign in</p>
+          <h3 id="portalLoginTitle">Welcome back</h3>
+          <p class="muted">Use your admission number or parent email to access the family account.</p>
+          <form id="portalForm" novalidate>
+            <label for="portalUser">Admission number or email</label>
+            <input id="portalUser" name="portalUser" type="text" placeholder="e.g. HC-2024-018" required>
+            <p class="error" data-for="portalUser"></p>
+
+            <label for="portalPin">Password or PIN</label>
+            <input id="portalPin" name="portalPin" type="password" placeholder="Enter your password" required>
+            <p class="error" data-for="portalPin"></p>
+
+            <button class="btn" type="submit">Open portal</button>
+            <p class="status" id="portalStatus" role="status"></p>
+          </form>
+          <p class="login-help">Need help? <a href="#contact">Contact the school office</a>.</p>
+        </aside>
+
+        <div class="portal-dashboard" id="portalDashboard" aria-live="polite">
+          <div class="dashboard-topline">
+            <div>
+              <p class="portal-kicker">Demo family account</p>
+              <h3>Amara N. Wanjiku <span class="account-badge">Form 3 East</span></h3>
+            </div>
+            <span class="account-state"><span class="status-dot"></span> Account up to date</span>
+          </div>
+
+          <div class="balance-card">
+            <div>
+              <p class="card-label">Current fee balance</p>
+              <p class="balance">KES 18,500</p>
+              <p class="muted">Term 1, 2027 &middot; Due 4 January 2027</p>
+            </div>
+            <button class="btn btn-light" id="payFeesBtn" type="button">Pay fees</button>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="dashboard-card">
+              <div class="card-heading"><h4>Quick actions</h4><span class="card-icon">↗</span></div>
+              <div class="action-list">
+                <button type="button" class="action-button" id="printStatementBtn"><span>▣</span> Print fee statement</button>
+                <button type="button" class="action-button" data-tab-target="tripsTab"><span>✈</span> View upcoming trips</button>
+                <button type="button" class="action-button" data-tab-target="recordsTab"><span>▤</span> View student records</button>
+              </div>
+            </article>
+
+            <article class="dashboard-card statement-card">
+              <div class="card-heading"><h4>Recent statement</h4><a href="#" id="downloadStatement">Download</a></div>
+              <div class="statement-row"><span>12 Dec 2026</span><strong>Payment received</strong><b class="credit">- KES 30,000</b></div>
+              <div class="statement-row"><span>03 Jan 2027</span><strong>Term 1 tuition</strong><b>+ KES 48,500</b></div>
+              <div class="statement-row"><span>15 Jan 2027</span><strong>Transport credit</strong><b class="credit">- KES 2,000</b></div>
+            </article>
+          </div>
+
+          <div class="dashboard-tabs" role="tablist" aria-label="Student portal details">
+            <button class="tab-button active" id="overviewTab" data-tab="overviewPanel" role="tab" aria-selected="true">Overview</button>
+            <button class="tab-button" id="tripsTab" data-tab="tripsPanel" role="tab" aria-selected="false">Trips</button>
+            <button class="tab-button" id="recordsTab" data-tab="recordsPanel" role="tab" aria-selected="false">Student records</button>
+          </div>
+
+          <div class="tab-panel active" id="overviewPanel" role="tabpanel" aria-labelledby="overviewTab">
+            <div class="overview-list"><div><span>Next payment reminder</span><strong>25 Dec 2026</strong></div><div><span>Attendance this term</span><strong>96%</strong></div><div><span>Last office update</span><strong>18 Dec 2026</strong></div></div>
+          </div>
+          <div class="tab-panel" id="tripsPanel" role="tabpanel" aria-labelledby="tripsTab" hidden>
+            <div class="record-item"><span class="date-chip">18<br><small>FEB</small></span><div><strong>Form 3 Science Centre Visit</strong><p>Payment status: <em>KES 2,500 due</em> &middot; Consent form available</p></div><button class="text-button" type="button">View details</button></div>
+            <div class="record-item"><span class="date-chip">07<br><small>MAR</small></span><div><strong>Inter-school debate trip</strong><p>Westlands Education Centre &middot; Departure 7:00 am</p></div><button class="text-button" type="button">View details</button></div>
+          </div>
+          <div class="tab-panel" id="recordsPanel" role="tabpanel" aria-labelledby="recordsTab" hidden>
+            <div class="record-item"><span class="record-icon">✓</span><div><strong>Discipline and wellbeing</strong><p>No active disciplinary cases. Previous records are available to authorised guardians and school staff.</p></div><span class="record-state">Clear</span></div>
+            <div class="record-item"><span class="record-icon">★</span><div><strong>Achievement record</strong><p>Debate club participation and Term 2 academic commendation.</p></div><button class="text-button" type="button">View record</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="payment-note"><strong>Payment options</strong><span>Pay securely online or follow a guided prompt to complete payment through eCitizen.</span><button type="button" class="text-button" id="ecitizenBtn">How eCitizen works →</button></div>
+      <div class="secretary-contacts">
+        <div><p class="portal-kicker">Office contacts</p><h3>Talk to a secretary</h3><p class="muted">For fee questions, receipts, trip payments or account access.</p></div>
+        <a href="mailto:finance@hillcrest.example"><strong>Finance secretary</strong><span>finance@hillcrest.example<br>+254 700 000 001</span></a>
+        <a href="mailto:admissions@hillcrest.example"><strong>Admissions secretary</strong><span>admissions@hillcrest.example<br>+254 700 000 002</span></a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About our school</h2>
+      <div class="about-grid">
+        <div class="about-story"><p>Hillcrest was founded to give local families a school that takes both results and character seriously. Our teachers keep classes small, mark work quickly and talk to parents often.</p></div>
+        <ul class="facts">
+          <li><strong>Form 1–4</strong> day and boarding</li>
+          <li><strong>1:25</strong> teacher to student ratio</li>
+          <li><strong>8 clubs</strong> from debate to robotics</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="school-life" class="section school-life-section">
+      <div class="section-heading">
+        <p class="eyebrow">Life at Hillcrest</p>
+        <h2>Student life &amp; community</h2>
+        <p>Learning continues beyond the classroom. Every student can find a place to build friendships, confidence and a strong sense of belonging through our clubs, sports and activities.</p>
+      </div>
+      <div class="life-slider" id="lifeSlider">
+        <div class="life-gallery">
+        <figure class="life-feature">
+          <img src="student-life-courtyard.jpg" alt="Hillcrest students gathering in the school courtyard" loading="lazy">
+          <figcaption><strong>Student life in action</strong><span>Our school community coming together between lessons.</span></figcaption>
+        </figure>
+        <figure class="life-feature">
+          <img src="school-football-team.jpg" alt="Hillcrest students huddling as a football team" loading="lazy">
+          <figcaption><strong>Sports &amp; teamwork</strong><span>Building discipline, confidence and team spirit on the field.</span></figcaption>
+        </figure>
+        <figure class="life-feature">
+          <img src="student-community.jpg" alt="Hillcrest students smiling together in school uniform" loading="lazy">
+          <figcaption><strong>School spirit</strong><span>Friendship, confidence and belonging across our student community.</span></figcaption>
+        </figure>
+        <figure class="life-feature">
+          <img src="swimming-activity.jpg" alt="Students taking part in a swimming activity" loading="lazy">
+          <figcaption><strong>Swimming &amp; aquatics</strong><span>Developing skill, fitness and confidence in the pool.</span></figcaption>
+        </figure>
+        <figure class="life-feature">
+          <img src="swimming-team.jpg" alt="Students learning swimming skills together" loading="lazy">
+          <figcaption><strong>Sport for everyone</strong><span>Inclusive activities that welcome every student to participate.</span></figcaption>
+        </figure>
+        <figure class="life-feature">
+          <img src="school-transport.jpg" alt="Hillcrest school buses parked outside the school" loading="lazy" autoplay="LOOP" timeout="5000">
+          <figcaption><strong>School transport</strong><span>Reliable buses helping students travel safely to and from school.</span></figcaption>
+        </figure>
+        </div>
+        <button class="slider-control slider-prev" type="button" aria-label="Previous school life image">‹</button>
+        <button class="slider-control slider-next" type="button" aria-label="Next school life image">›</button>
+        <div class="slider-dots" role="tablist" aria-label="School life images"></div>
+      </div>
+    </section>
+
+    <section id="subjects" class="section tint">
+      <h2>What we teach</h2>
+      <ul class="subject-list">
+        <li class="subject-feature"><img class="subject-image" src="chemistry-lab.jpg" alt="Hillcrest students carrying out chemistry laboratory work" loading="lazy"><div><h3>Sciences</h3><p>Biology, Chemistry and Physics with weekly lab sessions.</p><span class="activity-label">Chemistry Lab</span></div></li>
+        <li class="subject-feature"><img class="subject-image" src="language-class.jpg" alt="Hillcrest students learning together in a language class" loading="lazy"><div><h3>Languages</h3><p>English, Kiswahili and French, with a reading hour every day.</p><span class="activity-label">Languages in the classroom</span></div></li>
+        <li class="subject-feature"><img class="subject-image" src="geography-class.jpg" alt="Geography coursework showing a map of Africa" loading="lazy"><div><h3>Humanities</h3><p>History, Geography and Religious Studies.</p><span class="activity-label">Geography</span></div></li>
+        <li class="subject-feature"><img class="subject-image" src="activity-upload.jpg" alt="Hillcrest students learning in the computer laboratory" loading="lazy"><div><h3>Mathematics and ICT</h3><p>Mathematics, Computer Studies and an introductory coding club.</p><span class="activity-label">Computer Studies</span></div></li>
+      </ul>
+    </section>
+
+    <section id="events" class="section">
+      <h2>Coming up</h2>
+      <ol class="events" id="eventList">
+        <li><time datetime="2027-01-04">4 Jan</time><div><h3>Term 1 opens</h3><p>Students report from 8:00 am.</p></div></li>
+        <li><time datetime="2027-02-12">12 Feb</time><div><h3>Parents’ day</h3><p>Meet your child’s teachers and see their work.</p></div></li>
+        <li><time datetime="2027-03-20">20 Mar</time><div><h3>Inter-house sports</h3><p>Track, field and football finals.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="contact" class="section tint">
+      <h2>Get in touch</h2>
+      <div class="contact-grid">
+        <div>
+          <p>Send us a message and the office will reply within two school days.</p>
+          <p class="details">Hillcrest Secondary School<br>P.O. Box 000<br>info@hillcrest.example<br>+000 000 000 000</p>
+        </div>
+        <form id="contactForm" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <p class="error" data-for="name"></p>
+
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <p class="error" data-for="email"></p>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+          <p class="error" data-for="message"></p>
+
+          <button class="btn" type="submit">Send message</button>
+          <p class="status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑ <span>Back to top</span></a>
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Hillcrest Secondary School</p>
+  </footer>
+
+  <script src="hillcrest.js"></script>
+</body>
+</html>
