@@ -1,0 +1,33 @@
+.auth-body { background: #fff; }
+.auth-screen { min-height: 100vh; display: grid; grid-template-columns: minmax(19rem, .9fr) minmax(22rem, 1.1fr); }
+.auth-identity { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 2rem 8%; background: linear-gradient(135deg, rgba(8,36,67,.96), rgba(18,57,104,.82)), url("school-entrance.jpg") center/cover; color: #fff; }
+.auth-back { color: #fff; text-decoration: none; font-weight: 700; }
+.auth-brand { display: flex; align-items: center; gap: .75rem; margin-top: 2rem; }
+.auth-brand img { width: 4.5rem; height: 4.5rem; object-fit: contain; border-radius: .35rem; background: #fff; }
+.auth-brand div { display: flex; flex-direction: column; }
+.auth-brand strong { font: 800 1.15rem var(--head); }
+.auth-brand span { color: #d6e1ee; }
+.auth-copy { margin: 3rem 0 4rem; }
+.auth-copy p { color: #e8bd5a; font-size: .78rem; font-weight: 800; letter-spacing: .13em; }
+.auth-copy h1 { max-width: 8em; margin: .35rem 0 .7rem; color: #fff; font: 800 clamp(3rem, 6vw, 5.2rem)/.95 Georgia, serif; }
+.auth-copy span { max-width: 28rem; display: block; color: #edf3f8; font-size: 1.1rem; }
+.auth-panel { display: grid; place-items: center; padding: 2rem clamp(1.25rem, 7vw, 6rem); }
+.auth-form-wrap { width: min(30rem, 100%); }
+.auth-kicker { margin: 0 0 .25rem; color: #8a6822; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+.auth-form-wrap h2 { margin: 0 0 1.2rem; color: var(--navy); font: 800 2.35rem var(--head); }
+.auth-form-wrap form > label, .auth-form-grid label { display: block; margin: .85rem 0 .35rem; color: var(--ink); font-weight: 700; }
+.auth-form-wrap input, .auth-form-wrap select { width: 100%; border: 1px solid #d9e1ec; border-radius: .35rem; padding: .78rem .85rem; background: #fff; }
+.auth-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.auth-check { display: flex !important; align-items: center; gap: .45rem; margin: 1rem 0 .25rem !important; font-size: .9rem; }
+.auth-check input { width: auto; }
+.auth-switch { margin: 1rem 0 0; text-align: center; color: #66748a; }
+.auth-switch a { color: var(--maroon); font-weight: 800; }
+@media (max-width: 760px) {
+  .auth-screen { grid-template-columns: 1fr; }
+  .auth-identity { min-height: 16rem; padding: 1.25rem; }
+  .auth-copy { margin: 1.5rem 0 1rem; }
+  .auth-copy h1 { font-size: 2.7rem; }
+  .auth-copy span { display: none; }
+  .auth-panel { min-height: calc(100vh - 16rem); padding: 2rem 1.25rem; }
+  .auth-form-grid { grid-template-columns: 1fr; }
+}

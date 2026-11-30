@@ -8,11 +8,13 @@ const root = path.resolve(__dirname, "..");
 test("public and portal entry points exist", () => {
   assert.ok(fs.existsSync(path.join(root, "hillcrest.html")));
   assert.ok(fs.existsSync(path.join(root, "portal.html")));
+  assert.ok(fs.existsSync(path.join(root, "login.html")));
+  assert.ok(fs.existsSync(path.join(root, "signup.html")));
 });
 
 test("JavaScript entry points parse", () => {
   const vm = require("node:vm");
-  for (const file of ["hillcrest.js", "sms.js"]) {
+  for (const file of ["hillcrest.js", "sms.js", "auth.js"]) {
     const source = fs.readFileSync(path.join(root, file), "utf8");
     assert.doesNotThrow(() => new vm.Script(source), file);
   }

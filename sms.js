@@ -63,7 +63,6 @@
   }
 
   var data = loadData();
-  var loginScreen = document.getElementById("loginScreen");
   var appShell = document.getElementById("appShell");
   var workspace = document.getElementById("workspace");
   var viewTitle = document.getElementById("viewTitle");
@@ -120,7 +119,6 @@
   }
 
   function openApp() {
-    loginScreen.hidden = true;
     appShell.hidden = false;
     applyRoleNavigation();
     renderView(defaultViewForRole(currentRole()));
@@ -129,59 +127,16 @@
   function closeApp() {
     sessionStorage.removeItem(SESSION_KEY);
     localStorage.removeItem(SESSION_KEY);
-    appShell.hidden = true;
-    loginScreen.hidden = false;
+    window.location.href = "login.html";
   }
 
-  if (isSignedIn()) openApp();
-
-  document.getElementById("togglePassword").addEventListener("click", function () {
-    var password = document.getElementById("loginPassword");
-    var shown = password.type === "text";
-    password.type = shown ? "password" : "text";
-    this.textContent = shown ? "Show" : "Hide";
-  });
-  document.getElementById("loginRole").addEventListener("change", function () {
-    var accounts = {
-      admin: ["admin@hillcrest.school", "admin123"],
-      teacher: ["teacher@hillcrest.school", "teacher123"],
-      student: ["student@hillcrest.school", "student123"],
-      parent: ["parent@hillcrest.school", "parent123"],
-      bursar: ["bursar@hillcrest.school", "bursar123"],
-      librarian: ["librarian@hillcrest.school", "library123"]
-    };
-    var account = accounts[this.value];
-    if (account) {
-      document.getElementById("loginEmail").value = account[0];
-      document.getElementById("loginPassword").value = account[1];
-    }
-  });
-  document.getElementById("logoutButton").addEventListener("click", closeApp);
-
-  document.getElementById("loginForm").addEventListener("submit", function (event) {
-    event.preventDefault();
-    var email = document.getElementById("loginEmail").value.trim();
-    var password = document.getElementById("loginPassword").value;
-    var role = document.getElementById("loginRole").value;
-    var error = document.getElementById("loginError");
-    error.textContent = "";
-    var demoAccounts = {
-      admin: { email: "admin@hillcrest.school", password: "admin123" },
-      teacher: { email: "teacher@hillcrest.school", password: "teacher123" },
-      student: { email: "student@hillcrest.school", password: "student123" },
-      parent: { email: "parent@hillcrest.school", password: "parent123" },
-      bursar: { email: "bursar@hillcrest.school", password: "bursar123" },
-      librarian: { email: "librarian@hillcrest.school", password: "library123" }
-    };
-    var account = demoAccounts[role];
-    if (!account || email.toLowerCase() !== account.email || password !== account.password) {
-      error.textContent = "Invalid demo credentials for the selected role.";
-      return;
-    }
-    if (document.getElementById("rememberSession").checked) localStorage.setItem(SESSION_KEY, role);
-    else sessionStorage.setItem(SESSION_KEY, role);
+  if (!isSignedIn()) {
+    window.location.replace("login.html");
+  } else {
     openApp();
-  });
+  }
+
+  document.getElementById("logoutButton").addEventListener("click", closeApp);
 
   document.getElementById("menuButton").addEventListener("click", function () {
     document.getElementById("sidebar").classList.toggle("open");
