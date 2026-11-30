@@ -1,0 +1,11 @@
+{
+  "name": "hillcrest-school-management-system",
+  "private": true,
+  "scripts": {
+    "dev": "python -m http.server 4173",
+    "serve": "firebase emulators:start",
+    "deploy": "firebase deploy",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {}
+}

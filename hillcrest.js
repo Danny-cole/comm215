@@ -73,92 +73,61 @@ form.addEventListener("submit", function (event) {
 
   // If everything is fine, show a success message and clear the form
   if (formIsGood) {
-    statusMessage.textContent = "Message sent. We will reply within two school days.";
+    var saved = JSON.parse(localStorage.getItem("hillcrest_sms") || "{}");
+    saved.contacts = saved.contacts || [];
+    saved.contacts.unshift({
+      name: nameInput.value.trim(),
+      email: emailInput.value.trim(),
+      message: messageInput.value.trim(),
+      date: new Date().toISOString().slice(0, 10)
+    });
+    localStorage.setItem("hillcrest_sms", JSON.stringify(saved));
+    statusMessage.textContent = "Message saved. The school office can review it in the portal.";
     form.reset();
   }
+});
+
+var admissionForm = document.getElementById("admissionForm");
+admissionForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  var values = {};
+  new FormData(admissionForm).forEach(function (value, key) { values[key] = value; });
+  var admissionError = document.getElementById("admissionError");
+  var admissionStatus = document.getElementById("admissionStatus");
+  admissionError.textContent = "";
+  admissionStatus.textContent = "";
+
+  if (!values.name || !values.dob || !values.gender || !values.className || !values.guardian || !values.phone || !values.email) {
+    admissionError.textContent = "Please complete all required application fields.";
+    return;
+  }
+
+  var saved = JSON.parse(localStorage.getItem("hillcrest_sms") || "{}");
+  saved.admissions = saved.admissions || [];
+  var reference = "ADM-" + new Date().getFullYear() + "-" + String(Date.now()).slice(-6);
+  saved.admissions.unshift({
+    id: reference,
+    name: values.name,
+    dob: values.dob,
+    gender: values.gender,
+    className: values.className,
+    previousSchool: values.previousSchool,
+    guardian: values.guardian,
+    phone: values.phone,
+    email: values.email,
+    status: "Pending",
+    date: new Date().toISOString().slice(0, 10),
+    documentName: admissionForm.elements.document.files[0] ? admissionForm.elements.document.files[0].name : ""
+  });
+  localStorage.setItem("hillcrest_sms", JSON.stringify(saved));
+  admissionStatus.textContent = "Application submitted. Your reference is " + reference + ".";
+  admissionForm.reset();
 });
 
 
 // PART 3: Footer year
 // Put the current year into the footer, so it never goes out of date
 document.getElementById("year").textContent = new Date().getFullYear();
-
-
-// PART 4: Parent and student portal demo
-var portalForm = document.getElementById("portalForm");
-var portalStatus = document.getElementById("portalStatus");
-var portalUser = document.getElementById("portalUser");
-var portalPin = document.getElementById("portalPin");
-
-// This front-end demo gives families clear feedback until the school connects it to its account system.
-portalForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-  var userError = document.querySelector('[data-for="portalUser"]');
-  var pinError = document.querySelector('[data-for="portalPin"]');
-  userError.textContent = "";
-  pinError.textContent = "";
-  portalStatus.textContent = "";
-
-  if (portalUser.value.trim() === "") {
-    userError.textContent = "Enter your admission number or email.";
-  }
-  if (portalPin.value.trim() === "") {
-    pinError.textContent = "Enter your password or PIN.";
-  }
-  if (portalUser.value.trim() !== "" && portalPin.value.trim() !== "") {
-    portalStatus.textContent = "Demo account opened below. Connect this form to the school database for live accounts.";
-    document.getElementById("portalDashboard").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-});
-
-// Dashboard tabs
-var tabButtons = document.querySelectorAll(".tab-button");
-for (var t = 0; t < tabButtons.length; t++) {
-  tabButtons[t].addEventListener("click", function () {
-    var targetId = this.getAttribute("data-tab");
-    for (var b = 0; b < tabButtons.length; b++) {
-      tabButtons[b].classList.remove("active");
-      tabButtons[b].setAttribute("aria-selected", "false");
-    }
-    var panels = document.querySelectorAll(".tab-panel");
-    for (var p = 0; p < panels.length; p++) panels[p].hidden = true;
-    this.classList.add("active");
-    this.setAttribute("aria-selected", "true");
-    document.getElementById(targetId).hidden = false;
-  });
-}
-
-var tabLinks = document.querySelectorAll("[data-tab-target]");
-for (var l = 0; l < tabLinks.length; l++) {
-  tabLinks[l].addEventListener("click", function () {
-    document.getElementById(this.getAttribute("data-tab-target")).click();
-  });
-}
-
-document.getElementById("payFeesBtn").addEventListener("click", function () {
-  alert("Payment setup: choose M-Pesa, card, or continue to eCitizen. A live payment gateway will be connected here.");
-});
-
-document.getElementById("ecitizenBtn").addEventListener("click", function () {
-  alert("eCitizen prompt: the parent will be sent to the official eCitizen payment page with the student fee reference pre-filled.");
-});
-
-document.getElementById("printStatementBtn").addEventListener("click", function () {
-  window.print();
-});
-
-document.getElementById("downloadStatement").addEventListener("click", function (event) {
-  event.preventDefault();
-  alert("The complete fee statement PDF will download here once the portal is connected to the school finance records.");
-});
-
-document.getElementById("teacherSignInBtn").addEventListener("click", function () {
-  document.getElementById("teacherStatus").textContent = "Staff sign-in is ready for connection to the school’s secure staff account system.";
-});
-
-document.getElementById("allMeetingsBtn").addEventListener("click", function () {
-  alert("The full staff calendar will open here once meetings are connected to the school calendar.");
-});
 
 // PART 5: School life slideshow
 var lifeSlides = document.querySelectorAll(".life-feature");
@@ -202,6 +171,39 @@ lifeSlider.addEventListener("mouseenter", stopLifeTimer);
 lifeSlider.addEventListener("mouseleave", startLifeTimer);
 showLifeSlide(0);
 startLifeTimer();
+
+var publicNews = document.getElementById("publicNews");
+if (publicNews) {
+  try {
+    var schoolData = JSON.parse(localStorage.getItem("hillcrest_sms") || "{}");
+    var announcements = schoolData.announcements || [];
+    announcements.forEach(function (announcement) {
+      var date = new Date(announcement.date + "T00:00:00");
+      var card = document.createElement("article");
+      card.className = "news-card";
+
+      var dateBox = document.createElement("div");
+      dateBox.className = "news-date";
+      var day = document.createElement("strong");
+      day.textContent = String(date.getDate()).padStart(2, "0");
+      var month = document.createElement("span");
+      month.textContent = date.toLocaleString("en", { month: "short" });
+      dateBox.append(day, month);
+
+      var content = document.createElement("div");
+      var category = document.createElement("p");
+      category.className = "news-category";
+      category.textContent = announcement.audience || "School announcement";
+      var title = document.createElement("h3");
+      title.textContent = announcement.title;
+      var description = document.createElement("p");
+      description.textContent = "Published school update from the Hillcrest management portal.";
+      content.append(category, title, description);
+      card.append(dateBox, content);
+      publicNews.prepend(card);
+    });
+  } catch (_) {}
+}
 
 var backToTop = document.querySelector(".back-to-top");
 if (backToTop) {
