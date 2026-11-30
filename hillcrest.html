@@ -119,6 +119,7 @@
       </div>
       <div class="admissions-layout">
         <div class="admissions-info">
+          <span class="admission-form-tag">2027 INTAKE</span>
           <h3>Application process</h3>
           <ol class="admission-steps">
             <li><strong>Complete the application</strong><span>Share the student and guardian information.</span></li>
@@ -127,6 +128,10 @@
           </ol>
         </div>
         <form id="admissionForm" class="admission-form" novalidate>
+          <div class="admission-form-head">
+            <div><span>Online application</span><h3>Student details</h3></div>
+            <span class="required-note">* Required</span>
+          </div>
           <div class="form-row">
             <label>Student full name<input id="admissionName" name="name" required></label>
             <label>Date of birth<input name="dob" type="date" required></label>
@@ -170,22 +175,51 @@
     </section>
 
     <section id="events" class="section">
-      <h2>Coming up</h2>
-      <ol class="events" id="eventList">
-        <li><time datetime="2027-01-04">4 Jan</time><div><h3>Term 1 opens</h3><p>Students report from 8:00 am.</p></div></li>
-        <li><time datetime="2027-02-12">12 Feb</time><div><h3>Parents’ day</h3><p>Meet your child’s teachers and see their work.</p></div></li>
-        <li><time datetime="2027-03-20">20 Mar</time><div><h3>Inter-house sports</h3><p>Track, field and football finals.</p></div></li>
-      </ol>
+      <div class="events-grid">
+        <div>
+          <p class="eyebrow">School calendar</p>
+          <h2>Coming up</h2>
+        </div>
+        <ol class="events" id="eventList">
+          <li><time datetime="2027-01-04">4 Jan</time><div><h3>Term 1 opens</h3><p>Students report from 8:00 am.</p></div></li>
+          <li><time datetime="2027-02-12">12 Feb</time><div><h3>Parents’ day</h3><p>Meet your child’s teachers and see their work.</p></div></li>
+          <li><time datetime="2027-03-20">20 Mar</time><div><h3>Inter-house sports</h3><p>Track, field and football finals.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="faq-grid">
+        <div>
+          <p class="eyebrow">Frequently asked</p>
+          <h2>Questions from families</h2>
+          <p>Find quick information about admission, class placement and joining the Hillcrest community.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>Which classes are available?<span>+</span></summary><p>Hillcrest welcomes learners in Form 1 through Form 4.</p></details>
+          <details><summary>Do you offer day and boarding places?<span>+</span></summary><p>Yes. Day and boarding places are available, subject to current placement.</p></details>
+          <details><summary>How do I start an application?<span>+</span></summary><p>Complete the online application form above or contact the admissions office for guidance.</p></details>
+          <details><summary>Can parents follow school updates?<span>+</span></summary><p>Parents can view public news here and use the portal once their account is approved.</p></details>
+        </div>
+      </div>
     </section>
 
     <section id="contact" class="section tint">
-      <h2>Get in touch</h2>
+      <div class="contact-heading">
+        <p class="eyebrow">Contact Hillcrest</p>
+        <h2>How can we help?</h2>
+        <p>Speak with our admissions or school office team.</p>
+      </div>
       <div class="contact-grid">
-        <div>
-          <p>Send us a message and the office will reply within two school days.</p>
-          <p class="details">Hillcrest Secondary School<br>P.O. Box 000<br>info@hillcrest.example<br>+000 000 000 000</p>
+        <div class="contact-details">
+          <p class="details">Hillcrest Secondary School</p>
+          <div class="contact-detail"><span>●</span><div><small>Visit us</small><strong>P.O. Box 000</strong></div></div>
+          <div class="contact-detail"><span>✉</span><div><small>Email</small><strong>info@hillcrest.example</strong></div></div>
+          <div class="contact-detail"><span>☎</span><div><small>Call</small><strong>+000 000 000 000</strong></div></div>
+          <div class="contact-detail"><span>◷</span><div><small>Office hours</small><strong>Monday–Friday, 8:00 am–4:30 pm</strong></div></div>
         </div>
         <form id="contactForm" novalidate>
+          <div class="contact-form-head"><span>Send a message</span><strong>We will respond within two school days.</strong></div>
           <label for="name">Your name</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
           <p class="error" data-for="name"></p>
@@ -207,7 +241,29 @@
   </main>
   <a class="back-to-top" href="#top" aria-label="Back to top">↑ <span>Back to top</span></a>
   <footer class="site-footer">
-    <p>© <span id="year"></span> Hillcrest Secondary School</p>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <img src="hillcrest-logo.png" alt="Hillcrest School crest">
+        <div><strong>Hillcrest Secondary School</strong><span>Learning today. Leading tomorrow.</span></div>
+      </div>
+      <div class="footer-links"><strong>Explore</strong><a href="#about">About Hillcrest</a><a href="#subjects">Academics</a><a href="#admissions">Admissions</a><a href="#school-life">Campus life</a></div>
+      <div class="footer-links"><strong>Information</strong><a href="#news">News &amp; events</a><a href="#faq">FAQs</a><a href="#contact">Contact</a><a href="login.html">Portal login</a></div>
+      <div class="footer-subscribe">
+        <strong>School updates</strong>
+        <p>Receive important Hillcrest announcements.</p>
+        <form id="subscribeForm"><input id="subscribeEmail" type="email" placeholder="Email address" aria-label="Email address" required><button type="submit" aria-label="Subscribe">→</button></form>
+        <p class="subscribe-status" id="subscribeStatus" role="status"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Hillcrest Secondary School</p>
+      <div class="social-links" aria-label="Social media">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">◎</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="YouTube">▶</a>
+      </div>
+    </div>
   </footer>
 
   <script src="hillcrest.js"></script>
