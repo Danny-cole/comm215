@@ -6,11 +6,12 @@ The public website and portal work as a local browser application. Admissions an
 
 This is not yet a secure multi-user production system. Browser localStorage must not be used for private school records.
 
-## Demo portal
+## Demo authentication
 
-- URL: `portal.html`
-- Email: `admin@hillcrest.school`
-- Password: `admin123`
+- Login: `login.html`
+- Signup: `signup.html`
+- Direct portal access redirects to login unless a demo session exists
+- Demo administrator: `admin@hillcrest.school` / `admin123`
 
 The demo credentials are development-only and are not Firebase authentication.
 
