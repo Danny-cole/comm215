@@ -1,0 +1,27 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.role == 'admin';
+    }
+
+    match /student-photos/{allPaths=**} {
+      allow read: if signedIn();
+      allow write: if isAdmin() && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /admissions/{allPaths=**} {
+      allow create: if request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('application/pdf|image/.*');
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /staff/{allPaths=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,128 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function role() {
+      return request.auth.token.role;
+    }
+    function isAdmin() {
+      return signedIn() && role() == 'admin';
+    }
+    function isTeacher() {
+      return signedIn() && role() == 'teacher';
+    }
+    function isStudent() {
+      return signedIn() && role() == 'student';
+    }
+    function isParent() {
+      return signedIn() && role() == 'parent';
+    }
+    function isBursar() {
+      return signedIn() && role() == 'bursar';
+    }
+    function isLibrarian() {
+      return signedIn() && role() == 'librarian';
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /admissions/{id} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /contacts/{id} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /students/{id} {
+      allow read: if isAdmin() || isTeacher() ||
+        (isStudent() && resource.data.userId == request.auth.uid) ||
+        (isParent() && request.auth.uid in resource.data.parentUserIds);
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /teachers/{id} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /classes/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /attendance/{id} {
+      allow read: if isAdmin() || isTeacher() || isStudent() || isParent();
+      allow create, update: if isAdmin() || isTeacher();
+      allow delete: if isAdmin();
+    }
+
+    match /examinations/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin() || isTeacher();
+    }
+
+    match /results/{id} {
+      allow read: if isAdmin() || isTeacher() ||
+        (isStudent() && resource.data.studentUserId == request.auth.uid) ||
+        (isParent() && request.auth.uid in resource.data.parentUserIds);
+      allow create, update: if isAdmin() || isTeacher();
+      allow delete: if isAdmin();
+    }
+
+    match /fees/{id} {
+      allow read: if isAdmin() || isBursar() ||
+        (isStudent() && resource.data.studentUserId == request.auth.uid) ||
+        (isParent() && request.auth.uid in resource.data.parentUserIds);
+      allow write: if isAdmin() || isBursar();
+    }
+
+    match /announcements/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin() || isTeacher();
+    }
+
+    match /library/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin() || isLibrarian();
+    }
+
+    match /borrowRecords/{id} {
+      allow read: if isAdmin() || isLibrarian() || isStudent();
+      allow write: if isAdmin() || isLibrarian();
+    }
+
+    match /transport/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /staff/{id} {
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /timetable/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /schoolSettings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /auditLogs/{id} {
+      allow read: if isAdmin();
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
+  }
+}

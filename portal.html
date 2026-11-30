@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hillcrest Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sms.css">
+</head>
+<body>
+  <main class="login-screen" id="loginScreen">
+    <section class="login-brand">
+      <a href="hillcrest.html" class="login-logo">
+        <img src="hillcrest-logo.png" alt="">
+        <span><strong>Hillcrest Secondary</strong><small>School management portal</small></span>
+      </a>
+      <div>
+        <p class="eyebrow">Secure access</p>
+        <h1>Welcome back.</h1>
+        <p>Sign in to manage school operations or view your Hillcrest account.</p>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <a href="hillcrest.html" class="back-link">← Back to website</a>
+      <form id="loginForm" class="login-form">
+        <h2>Sign in</h2>
+        <p class="muted">Demo: use <strong>admin@hillcrest.school</strong> and password <strong>admin123</strong>.</p>
+        <label for="loginRole">Demo role</label>
+        <select id="loginRole">
+          <option value="admin">Administrator</option>
+          <option value="teacher">Teacher</option>
+          <option value="student">Student</option>
+          <option value="parent">Parent / Guardian</option>
+          <option value="bursar">Bursar / Accountant</option>
+          <option value="librarian">Librarian</option>
+        </select>
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email" autocomplete="email" value="admin@hillcrest.school" required>
+        <label for="loginPassword">Password</label>
+        <div class="password-field">
+          <input id="loginPassword" type="password" autocomplete="current-password" value="admin123" required>
+          <button type="button" id="togglePassword" aria-label="Show password">Show</button>
+        </div>
+        <div class="login-options">
+          <label><input type="checkbox" id="rememberSession"> Remember session</label>
+        </div>
+        <p id="loginError" class="form-error" role="alert"></p>
+        <button class="primary-button" type="submit">Sign in</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a href="hillcrest.html" class="sidebar-brand">
+        <img src="hillcrest-logo.png" alt="">
+        <span><strong>Hillcrest</strong><small>Management</small></span>
+      </a>
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Portal navigation">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="students"><span>◉</span> Students</button>
+        <button class="nav-item" data-view="teachers"><span>◌</span> Teachers</button>
+        <button class="nav-item" data-view="admissions"><span>✦</span> Admissions</button>
+        <button class="nav-item" data-view="classes"><span>▦</span> Classes</button>
+        <button class="nav-item" data-view="attendance"><span>✓</span> Attendance</button>
+        <button class="nav-item" data-view="examinations"><span>▤</span> Examinations</button>
+        <button class="nav-item" data-view="fees"><span>₭</span> Fees</button>
+        <button class="nav-item" data-view="timetable"><span>◷</span> Timetable</button>
+        <button class="nav-item" data-view="library"><span>▣</span> Library</button>
+        <button class="nav-item" data-view="transport"><span>◆</span> Transport</button>
+        <button class="nav-item" data-view="staff"><span>◎</span> Staff</button>
+        <button class="nav-item" data-view="announcements"><span>◈</span> Announcements</button>
+        <button class="nav-item" data-view="contacts"><span>✉</span> Contact inbox</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <button class="logout-button" id="logoutButton">Sign out</button>
+    </aside>
+
+    <section class="app-main">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation">☰</button>
+        <div>
+          <p class="topbar-kicker">Administrator portal</p>
+          <h1 id="viewTitle">Overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" type="button" aria-label="Notifications">♢</button>
+          <div class="user-chip"><span>AD</span><div><strong>Administrator</strong><small>admin@hillcrest.school</small></div></div>
+        </div>
+      </header>
+      <div class="workspace" id="workspace"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><h2 id="modalTitle">Add record</h2><button id="closeModal" type="button" aria-label="Close">×</button></div>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="sms.js"></script>
+</body>
+</html>
