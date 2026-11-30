@@ -14,7 +14,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 body { margin: 0; font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--paper); position: relative; }
-body::before { content: ""; position: fixed; z-index: -1; inset: 18% 25% 10%; background: url("hillcrest-logo.png") center / min(34rem, 60vw) auto no-repeat; opacity: .085; pointer-events: none; }
+body::before { display: none; }
 h1, h2, h3 { font-family: var(--head); line-height: 1.15; margin: 0 0 .6rem; color: var(--navy); }
 h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1.4rem; }
 h3 { font-size: 1.15rem; }
@@ -197,13 +197,16 @@ form .btn { margin-top: 1rem; }
 .utility-inner a { color: #fff; text-decoration: none; padding: .45rem .65rem; border-left: 1px solid rgba(255,255,255,.14); }
 .utility-inner a:last-child { color: var(--chalk); }
 
-.site-header { top: 0; min-height: 5.7rem; padding: .75rem 1.25rem; background: #fff; box-shadow: 0 3px 16px rgba(9,39,67,.12); }
+.site-header { top: 0; min-height: 5.7rem; padding: .75rem clamp(1.25rem, 5vw, 5rem); background: rgba(255,255,255,.98); box-shadow: 0 4px 20px rgba(9,39,67,.12); border-bottom: 1px solid rgba(201,154,46,.18); }
 .brand { color: var(--institution-blue-dark); font-family: var(--head); font-size: clamp(1.15rem, 2vw, 1.55rem); }
 .brand-mark { width: 4.5rem; height: 4.5rem; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
-.main-nav { background: #fff; }
-.main-nav a { color: var(--institution-blue-dark); border-bottom: 3px solid transparent; }
-.main-nav a:hover, .main-nav a.active { border-bottom-color: var(--institution-gold); }
-.main-nav a.nav-portal { border: 1px solid var(--institution-blue); border-radius: 2px; color: var(--institution-blue); }
+.main-nav { background: #fff; gap: 1.25rem !important; }
+.main-nav a { position: relative; color: var(--institution-blue-dark); border-bottom: 0; padding: .55rem .15rem; font-size: .94rem; }
+.main-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 3px; background: var(--institution-gold); transition: right .22s ease; }
+.main-nav a:hover::after, .main-nav a.active::after { right: 0; }
+.main-nav a.nav-portal { border: 1px solid var(--institution-blue); border-radius: 3px; color: #fff; background: var(--institution-blue); padding: .55rem .85rem; margin-left: .15rem; }
+.main-nav a.nav-portal::after { display: none; }
+.main-nav a.nav-portal:hover { background: var(--institution-gold); border-color: var(--institution-gold); color: var(--institution-blue-dark); }
 .nav-toggle { color: var(--institution-blue); border-color: var(--institution-blue); }
 
 .hero {
@@ -278,7 +281,7 @@ form .btn { margin-top: 1rem; }
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: -3.8rem;
+  bottom: -5.4rem;
   transform: translateX(-50%);
   width: min(1180px, calc(100% - 2.5rem));
   display: grid;
@@ -303,7 +306,7 @@ form .btn { margin-top: 1rem; }
 .hero-quick-links b { float: right; color: var(--institution-gold); }
 .hero-quick-links a:hover { background: var(--institution-ivory); }
 
-.welcome-section { padding-top: 7.8rem; background: #fff; }
+.welcome-section { padding-top: 9.8rem; background: #fff; }
 .welcome-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: .95fr 1.05fr; gap: 4.5rem; align-items: center; }
 .welcome-copy .eyebrow { color: var(--institution-gold); font-size: .82rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .welcome-copy h2 { max-width: 12em; font: 800 clamp(2.2rem, 4vw, 3.5rem)/1.05 var(--head); color: var(--institution-blue-dark); }
@@ -326,7 +329,7 @@ form .btn { margin-top: 1rem; }
   .hero { min-height: 34rem; background-position: 58% center; }
   .hero-inner { min-height: 34rem; justify-content: flex-start; padding-top: 5.5rem; padding-bottom: 9rem; }
   .hero h1 { font-size: clamp(2.8rem, 13vw, 4.2rem); }
-  .hero-quick-links { bottom: -7.5rem; grid-template-columns: 1fr 1fr; width: calc(100% - 2rem); }
+  .hero-quick-links { bottom: -6.5rem; grid-template-columns: 1fr 1fr; width: calc(100% - 2rem); }
   .hero-quick-links a { min-height: 6.5rem; padding: 1rem; }
   .welcome-section { padding-top: 10.5rem; }
   .welcome-grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -360,4 +363,198 @@ form .btn { margin-top: 1rem; }
   .admissions-layout { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
   .news-grid { grid-template-columns: 1fr; }
+}
+
+/* Consistent institutional section composition */
+.section-heading { max-width: 62rem; }
+.section-heading h2 { color: var(--institution-blue-dark); }
+.school-life-section { background: var(--institution-ivory); }
+.life-slider { max-width: 62rem; padding: 0 3.6rem 2.4rem; }
+.life-gallery { min-height: 30rem; display: grid; align-items: center; }
+.life-feature { width: 100%; }
+.life-feature img {
+  width: 100%;
+  height: 30rem;
+  max-height: 30rem;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 10px 28px rgba(9,39,67,.14);
+}
+.life-feature figcaption {
+  max-width: calc(100% - 3rem);
+  margin: -3.8rem 1.5rem 0;
+  border-radius: 2px;
+  background: var(--institution-blue-dark);
+  box-shadow: 0 8px 20px rgba(9,39,67,.18);
+}
+.life-feature figcaption strong { color: #fff; }
+.life-feature figcaption span { color: #dce5ef; }
+.slider-control { border-radius: 2px; background: var(--institution-blue); }
+.slider-control:hover { border-radius: 2px; background: var(--institution-gold); color: var(--institution-blue-dark); }
+.slider-dot { border-radius: 1px; }
+.slider-dot.active { border-radius: 1px; background: var(--institution-gold); }
+
+.tint { background: #f4f6f8; }
+.subject-list { gap: 0 2.5rem; }
+.subject-feature { border-top: 1px solid #ccd5e1; padding: 1.35rem 0; }
+.subject-feature h3 { color: var(--institution-blue-dark); }
+.subject-image { border: 0; border-radius: 2px; box-shadow: 0 5px 14px rgba(9,39,67,.12); }
+.activity-label { border-radius: 2px; background: #e9eef4; color: var(--institution-blue); }
+
+.admissions-section { background: var(--institution-ivory); }
+.admissions-layout { max-width: 62rem; }
+.admission-form { border-radius: 2px; }
+.admission-form input, .admission-form select { border-radius: 2px; }
+.admission-form .btn { border-radius: 2px; background: var(--institution-blue); }
+.admission-steps li::before { border-radius: 50%; background: var(--institution-gold); color: var(--institution-blue-dark); }
+
+.news-section { background: #fff; }
+.news-grid { max-width: 62rem; margin: 0 auto; }
+.news-card { border-radius: 2px; border-color: #dde4ec; }
+.news-date { border-radius: 2px; background: var(--institution-blue); }
+.news-date strong { margin-bottom: -.95rem; }
+
+.events { max-width: 62rem; margin: 0 auto; }
+.events li { border-top: 1px solid #dbe3ec; }
+.events time { color: var(--institution-gold); }
+
+.contact-grid { max-width: 62rem; margin: 0 auto; }
+.contact-grid form { padding: 1.25rem; background: #fff; border: 1px solid #dbe3ec; }
+.contact-grid input, .contact-grid textarea { border-radius: 2px; }
+.contact-grid .btn { border-radius: 2px; background: var(--institution-blue); }
+
+@media (max-width: 760px) {
+  .life-slider { padding: 0 2.2rem 2.2rem; }
+  .life-gallery { min-height: 24rem; }
+  .life-feature img { height: 24rem; max-height: 24rem; }
+  .life-feature figcaption { max-width: calc(100% - 1.2rem); margin: -2.7rem .6rem 0; }
+  .subject-feature { grid-template-columns: 1fr; }
+  .subject-image { max-width: 100%; }
+}
+
+/* Premium admissions, FAQ, contact and footer treatments */
+.admissions-section {
+  background:
+    linear-gradient(rgba(247,245,239,.96), rgba(247,245,239,.96)),
+    url("hillcrest-logo.png") right 8% center / 18rem no-repeat;
+}
+.admissions-layout { grid-template-columns: .78fr 1.22fr; gap: 3.2rem; }
+.admission-form-tag {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  padding: .38rem .65rem;
+  background: #e5edf6;
+  color: var(--institution-blue);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.admission-form {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #ccd7e5;
+  border-top: 4px solid var(--institution-gold);
+  border-radius: 4px;
+  box-shadow: 0 16px 40px rgba(9,39,67,.12);
+}
+.admission-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 1.35rem;
+  border-bottom: 1px solid #dde4ed;
+  background: #fff;
+}
+.admission-form-head span { color: #748197; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.admission-form-head h3 { margin: .15rem 0 0; }
+.admission-form-head .required-note { color: var(--maroon); text-transform: none; letter-spacing: 0; }
+.admission-form .form-row,
+.admission-form > label,
+.admission-form > .error,
+.admission-form > .btn,
+.admission-form > .status { margin-left: 1.35rem; margin-right: 1.35rem; }
+.admission-form .form-row { display: grid; gap: .9rem; }
+.admission-form > label { display: block; }
+.admission-form input,
+.admission-form select { min-height: 2.85rem; border: 1px solid #ccd6e3; background: #fbfcfd; }
+.admission-form input:focus,
+.admission-form select:focus { border-color: var(--institution-blue); background: #fff; }
+.admission-form > .btn { margin-top: 1.1rem; margin-bottom: 1.35rem; min-width: 12rem; }
+
+.events-grid { max-width: 62rem; margin: 0 auto; display: grid; grid-template-columns: .38fr 1fr; gap: 3rem; align-items: start; }
+.events-grid > div { padding-top: .5rem; }
+.events-grid .eyebrow { color: var(--institution-gold); }
+.events-grid h2 { color: var(--institution-blue-dark); }
+.events { margin: 0; }
+.events li { align-items: center; min-height: 5.4rem; }
+.events time { width: 5.2rem; height: 4.5rem; display: grid; place-items: center; flex-basis: 5.2rem; background: #edf2f7; border-left: 3px solid var(--institution-gold); }
+
+.faq-section { background: var(--institution-blue-dark); color: #fff; }
+.faq-grid { max-width: 62rem; margin: 0 auto; display: grid; grid-template-columns: .75fr 1.25fr; gap: 4rem; }
+.faq-grid h2 { color: #fff; }
+.faq-grid .eyebrow { color: var(--institution-gold); }
+.faq-grid > div:first-child p:last-child { color: #bdcad8; }
+.faq-list details { border-bottom: 1px solid rgba(255,255,255,.16); }
+.faq-list details:first-child { border-top: 1px solid rgba(255,255,255,.16); }
+.faq-list summary { list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.05rem 0; font-weight: 800; cursor: pointer; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary span { color: var(--institution-gold); font-size: 1.25rem; line-height: 1; }
+.faq-list details[open] summary span { transform: rotate(45deg); }
+.faq-list details p { margin: 0; padding: 0 2.5rem 1rem 0; color: #cbd7e4; }
+
+.contact-heading { max-width: 62rem; margin: 0 auto 1.6rem; text-align: center; }
+.contact-heading .eyebrow { color: var(--institution-gold); }
+.contact-heading h2 { margin-bottom: .35rem; }
+.contact-heading p:last-child { margin: 0 auto; color: #68758a; }
+.contact-grid { grid-template-columns: .78fr 1.22fr; align-items: stretch; gap: 1.2rem; }
+.contact-details { padding: 1.5rem; background: var(--institution-blue-dark); color: #fff; }
+.contact-details .details { color: #fff; font-family: var(--head); font-size: 1.15rem; margin-bottom: 1.2rem; }
+.contact-detail { display: flex; gap: .85rem; align-items: center; padding: .75rem 0; border-top: 1px solid rgba(255,255,255,.12); }
+.contact-detail > span { width: 2.2rem; height: 2.2rem; display: grid; place-items: center; flex: 0 0 2.2rem; border: 1px solid rgba(244,197,66,.55); color: var(--institution-gold); }
+.contact-detail div { display: flex; flex-direction: column; }
+.contact-detail small { color: #b9c6d6; }
+.contact-detail strong { font-size: .92rem; }
+.contact-grid form { border-top: 4px solid var(--institution-gold); border-radius: 4px; box-shadow: 0 10px 30px rgba(9,39,67,.08); }
+.contact-form-head { display: flex; flex-direction: column; margin-bottom: .6rem; }
+.contact-form-head span { color: var(--institution-gold); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.contact-form-head strong { color: var(--institution-blue-dark); font-family: var(--head); }
+.contact-grid form label { margin-top: .65rem; }
+.contact-grid form input,
+.contact-grid form textarea { border: 1px solid #ccd6e3; background: #fbfcfd; }
+.contact-grid form input:focus,
+.contact-grid form textarea:focus { background: #fff; border-color: var(--institution-blue); }
+
+.site-footer { background: #091e36; color: #fff; padding: 0; text-align: left; }
+.footer-main { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.35fr .65fr .65fr 1fr; gap: 2.5rem; padding: 3.5rem 1.25rem; }
+.footer-brand { display: flex; gap: .85rem; align-items: flex-start; }
+.footer-brand img { width: 4.5rem; height: 4.5rem; object-fit: contain; background: #fff; padding: .2rem; }
+.footer-brand div { display: flex; flex-direction: column; }
+.footer-brand strong { font-family: var(--head); }
+.footer-brand span { margin-top: .25rem; color: #b9c6d6; font-size: .88rem; }
+.footer-links { display: flex; flex-direction: column; gap: .45rem; }
+.footer-links strong, .footer-subscribe > strong { margin-bottom: .45rem; color: var(--institution-gold); font-family: var(--head); }
+.footer-links a { color: #dbe4ee; text-decoration: none; font-size: .92rem; }
+.footer-links a:hover { color: #fff; text-decoration: underline; }
+.footer-subscribe p { color: #b9c6d6; font-size: .88rem; margin: .15rem 0 .7rem; }
+.footer-subscribe form { display: flex; }
+.footer-subscribe input { min-width: 0; flex: 1; height: 2.75rem; border: 1px solid rgba(255,255,255,.18); border-right: 0; background: rgba(255,255,255,.06); color: #fff; padding: .55rem .75rem; }
+.footer-subscribe button { width: 2.75rem; border: 0; background: var(--institution-gold); color: var(--institution-blue-dark); font-size: 1.15rem; }
+.subscribe-status { min-height: 1.2rem; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.1); max-width: none; display: flex; justify-content: space-between; align-items: center; padding: 1.15rem max(1.25rem, calc((100% - 1180px) / 2)); }
+.footer-bottom p { margin: 0; color: #b9c6d6; }
+.social-links { display: flex; gap: .5rem; }
+.social-links a { width: 2.15rem; height: 2.15rem; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.16); color: #fff; text-decoration: none; font-weight: 800; }
+.social-links a:hover { border-color: var(--institution-gold); background: var(--institution-gold); color: var(--institution-blue-dark); }
+
+@media (max-width: 760px) {
+  .admissions-layout,
+  .events-grid,
+  .faq-grid,
+  .contact-grid { grid-template-columns: 1fr; }
+  .admissions-layout { gap: 1.5rem; }
+  .events-grid { gap: 1.2rem; }
+  .faq-grid { gap: 1.5rem; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+  .footer-brand, .footer-subscribe { grid-column: 1 / -1; }
+  .footer-bottom { align-items: flex-start; gap: 1rem; }
 }

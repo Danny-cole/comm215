@@ -205,6 +205,33 @@ if (publicNews) {
   } catch (_) {}
 }
 
+var subscribeForm = document.getElementById("subscribeForm");
+if (subscribeForm) {
+  subscribeForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var emailInput = document.getElementById("subscribeEmail");
+    var status = document.getElementById("subscribeStatus");
+    var email = emailInput.value.trim();
+    if (!email.includes("@") || !email.includes(".")) {
+      status.textContent = "Enter a valid email address.";
+      return;
+    }
+    var subscriptions = JSON.parse(localStorage.getItem("hillcrest_subscribers") || "[]");
+    if (subscriptions.indexOf(email) === -1) {
+      subscriptions.push(email);
+      localStorage.setItem("hillcrest_subscribers", JSON.stringify(subscriptions));
+    }
+    status.textContent = "You are subscribed to Hillcrest updates.";
+    subscribeForm.reset();
+  });
+}
+
+document.querySelectorAll(".social-links a").forEach(function (link) {
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+  });
+});
+
 var backToTop = document.querySelector(".back-to-top");
 if (backToTop) {
   function updateBackToTop() {

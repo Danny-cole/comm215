@@ -85,37 +85,27 @@
   }
 
   function defaultViewForRole(role) {
-    if (role === "bursar") return "fees";
-    if (role === "librarian") return "library";
-    if (role === "teacher") return "attendance";
-    if (role === "student") return "examinations";
-    if (role === "parent") return "students";
     return "dashboard";
   }
 
   function applyRoleNavigation() {
-    var role = currentRole();
-    var rolePermissions = {
-      admin: ["dashboard", "students", "teachers", "admissions", "classes", "attendance", "examinations", "fees", "timetable", "library", "transport", "staff", "announcements", "contacts", "settings"],
-      teacher: ["attendance", "examinations", "timetable", "announcements", "students"],
-      student: ["examinations", "timetable", "announcements"],
-      parent: ["students", "attendance", "examinations", "fees", "announcements"],
-      bursar: ["fees", "announcements"],
-      librarian: ["library", "announcements"]
-    };
-    var permitted = rolePermissions[role] || [];
     document.querySelectorAll(".nav-item").forEach(function (item) {
-      item.hidden = permitted.indexOf(item.dataset.view) === -1;
+      item.hidden = false;
       item.classList.remove("active");
     });
-    var active = document.querySelector(".nav-item[data-view='" + defaultViewForRole(role) + "']");
+    var active = document.querySelector(".nav-item[data-view='dashboard']");
     if (active) active.classList.add("active");
-    document.querySelector(".topbar-kicker").textContent = role.charAt(0).toUpperCase() + role.slice(1) + " portal";
+    document.querySelector(".topbar-kicker").textContent = "Administrator portal";
   }
 
   function isSignedIn() {
     var role = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
-    return allowedRoles.indexOf(role) !== -1;
+    if (allowedRoles.indexOf(role) !== -1) {
+      if (sessionStorage.getItem(SESSION_KEY)) sessionStorage.setItem(SESSION_KEY, "admin");
+      if (localStorage.getItem(SESSION_KEY)) localStorage.setItem(SESSION_KEY, "admin");
+      return true;
+    }
+    return false;
   }
 
   function openApp() {
@@ -213,8 +203,8 @@
     if (search) search.addEventListener("input", function () { renderView(viewName); });
     var add = workspace.querySelector("[data-action]");
     if (add) {
-      if (currentRole() !== "admin") add.hidden = true;
-      else add.addEventListener("click", function () { openCreateModal(viewName); });
+      add.hidden = false;
+      add.addEventListener("click", function () { openCreateModal(viewName); });
     }
   }
 

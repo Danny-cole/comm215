@@ -10,6 +10,7 @@ This is not yet a secure multi-user production system. Browser localStorage must
 
 - Login: `login.html`
 - Signup: `signup.html`
+- Public landing: `hillcrest.html` or repository root `index.html`
 - Direct portal access redirects to login unless a demo session exists
 - Demo administrator: `admin@hillcrest.school` / `admin123`
 

@@ -9,7 +9,7 @@
       "tests/**"
     ],
     "rewrites": [
-      { "source": "!/hillcrest.html", "destination": "/hillcrest.html" }
+      { "source": "/", "destination": "/index.html" }
     ]
   },
   "firestore": {
