@@ -6,6 +6,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 
 test("public and portal entry points exist", () => {
+  assert.ok(fs.existsSync(path.join(root, "index.html")));
   assert.ok(fs.existsSync(path.join(root, "hillcrest.html")));
   assert.ok(fs.existsSync(path.join(root, "portal.html")));
   assert.ok(fs.existsSync(path.join(root, "login.html")));

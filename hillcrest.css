@@ -14,7 +14,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 body { margin: 0; font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--paper); position: relative; }
-body::before { content: ""; position: fixed; z-index: -1; inset: 18% 25% 10%; background: url("hillcrest-logo.png") center / min(34rem, 60vw) auto no-repeat; opacity: .085; pointer-events: none; }
+body::before { display: none; }
 h1, h2, h3 { font-family: var(--head); line-height: 1.15; margin: 0 0 .6rem; color: var(--navy); }
 h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1.4rem; }
 h3 { font-size: 1.15rem; }
@@ -360,4 +360,71 @@ form .btn { margin-top: 1rem; }
   .admissions-layout { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
   .news-grid { grid-template-columns: 1fr; }
+}
+
+/* Consistent institutional section composition */
+.section-heading { max-width: 62rem; }
+.section-heading h2 { color: var(--institution-blue-dark); }
+.school-life-section { background: var(--institution-ivory); }
+.life-slider { max-width: 62rem; padding: 0 3.6rem 2.4rem; }
+.life-gallery { min-height: 30rem; display: grid; align-items: center; }
+.life-feature { width: 100%; }
+.life-feature img {
+  width: 100%;
+  height: 30rem;
+  max-height: 30rem;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 10px 28px rgba(9,39,67,.14);
+}
+.life-feature figcaption {
+  max-width: calc(100% - 3rem);
+  margin: -3.8rem 1.5rem 0;
+  border-radius: 2px;
+  background: var(--institution-blue-dark);
+  box-shadow: 0 8px 20px rgba(9,39,67,.18);
+}
+.life-feature figcaption strong { color: #fff; }
+.life-feature figcaption span { color: #dce5ef; }
+.slider-control { border-radius: 2px; background: var(--institution-blue); }
+.slider-control:hover { border-radius: 2px; background: var(--institution-gold); color: var(--institution-blue-dark); }
+.slider-dot { border-radius: 1px; }
+.slider-dot.active { border-radius: 1px; background: var(--institution-gold); }
+
+.tint { background: #f4f6f8; }
+.subject-list { gap: 0 2.5rem; }
+.subject-feature { border-top: 1px solid #ccd5e1; padding: 1.35rem 0; }
+.subject-feature h3 { color: var(--institution-blue-dark); }
+.subject-image { border: 0; border-radius: 2px; box-shadow: 0 5px 14px rgba(9,39,67,.12); }
+.activity-label { border-radius: 2px; background: #e9eef4; color: var(--institution-blue); }
+
+.admissions-section { background: var(--institution-ivory); }
+.admissions-layout { max-width: 62rem; }
+.admission-form { border-radius: 2px; }
+.admission-form input, .admission-form select { border-radius: 2px; }
+.admission-form .btn { border-radius: 2px; background: var(--institution-blue); }
+.admission-steps li::before { border-radius: 50%; background: var(--institution-gold); color: var(--institution-blue-dark); }
+
+.news-section { background: #fff; }
+.news-grid { max-width: 62rem; margin: 0 auto; }
+.news-card { border-radius: 2px; border-color: #dde4ec; }
+.news-date { border-radius: 2px; background: var(--institution-blue); }
+.news-date strong { margin-bottom: -.95rem; }
+
+.events { max-width: 62rem; margin: 0 auto; }
+.events li { border-top: 1px solid #dbe3ec; }
+.events time { color: var(--institution-gold); }
+
+.contact-grid { max-width: 62rem; margin: 0 auto; }
+.contact-grid form { padding: 1.25rem; background: #fff; border: 1px solid #dbe3ec; }
+.contact-grid input, .contact-grid textarea { border-radius: 2px; }
+.contact-grid .btn { border-radius: 2px; background: var(--institution-blue); }
+
+@media (max-width: 760px) {
+  .life-slider { padding: 0 2.2rem 2.2rem; }
+  .life-gallery { min-height: 24rem; }
+  .life-feature img { height: 24rem; max-height: 24rem; }
+  .life-feature figcaption { max-width: calc(100% - 1.2rem); margin: -2.7rem .6rem 0; }
+  .subject-feature { grid-template-columns: 1fr; }
+  .subject-image { max-width: 100%; }
 }

@@ -1,6 +1,11 @@
 (function () {
   "use strict";
 
+  var existingRole = localStorage.getItem("hillcrest_session") || sessionStorage.getItem("hillcrest_session");
+  if (existingRole && (document.getElementById("loginForm") || document.getElementById("signupForm"))) {
+    window.location.replace("portal.html");
+  }
+
   var accounts = {
     admin: { email: "admin@hillcrest.school", password: "admin123" },
     teacher: { email: "teacher@hillcrest.school", password: "teacher123" },
@@ -43,10 +48,11 @@
         error.textContent = "Invalid demo credentials for the selected account type.";
         return;
       }
+      // Demo sign-in: all approved demo accounts enter the full administrator workspace.
       if (document.getElementById("rememberSession").checked) {
-        localStorage.setItem("hillcrest_session", role);
+        localStorage.setItem("hillcrest_session", "admin");
       } else {
-        sessionStorage.setItem("hillcrest_session", role);
+        sessionStorage.setItem("hillcrest_session", "admin");
       }
       window.location.href = "portal.html";
     });
@@ -85,8 +91,10 @@
         date: new Date().toISOString().slice(0, 10)
       }));
       error.style.color = "#217343";
-      error.textContent = "Account request saved. An administrator must approve it before portal access.";
+      error.textContent = "Account created. Opening your administrator dashboard...";
       signupForm.reset();
+      sessionStorage.setItem("hillcrest_session", "admin");
+      setTimeout(function () { window.location.href = "portal.html"; }, 700);
     });
   }
 })();
